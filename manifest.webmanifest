@@ -1,0 +1,16 @@
+{
+  "name": "Portal Cuaca Gorontalo",
+  "short_name": "Cuaca Gorontalo",
+  "description": "Prakiraan cuaca, peta, penerbangan, dan gempa bumi wilayah Gorontalo",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04244a",
+  "theme_color": "#0a4c8f",
+  "lang": "id",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
