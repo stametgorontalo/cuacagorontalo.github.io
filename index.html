@@ -64,7 +64,7 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--
 .chip{flex:none;scroll-snap-align:start;min-height:44px;padding:6px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;text-align:left;line-height:1.2}
 .chip{white-space:nowrap}.chip small{display:inline;font-size:12px;opacity:.8;margin-left:8px;padding-left:8px;border-left:1px solid currentColor}
 .aprog{height:3px;background:rgba(255,255,255,.18);border-radius:2px;margin-top:8px;overflow:hidden}.aprog i{display:block;height:100%;width:0;background:var(--sun)}.aprog i.run{animation:afill 10s linear forwards}@keyframes afill{to{width:100%}}
-#auto[aria-pressed=false]{background:rgba(255,255,255,.28)}.chip[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
+#auto[aria-pressed=false],#tour[aria-pressed=true]{background:rgba(255,255,255,.28)}.chip[aria-pressed=true]{background:#fff;color:var(--blue);border-color:#fff}
 :root[data-theme=dark] .chip[aria-pressed=true]{color:#0d3e73}
 </style>
 <header class="hd band">
@@ -73,6 +73,7 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--
       <div class="tl">
         <div class="clk" aria-live="off"><span id="ckDay">—</span><b id="ckTime">—<small>WITA</small></b><b id="ckUtc">—<small>UTC</small></b></div>
         <button class="ref" id="auto" type="button" aria-pressed="true">Jeda putar</button>
+        <button class="ref" id="tour" type="button" aria-pressed="false" title="Pindah ke sub judul berikutnya tiap 15 detik">Geser otomatis</button>
         <button class="ref" id="ref" type="button">Perbarui</button>
       </div>
       <address class="addr"><div class="ln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Jl. Djalaluddin Tantu, Desa Tolotio, Kec. Tibawa<br>Kab. Gorontalo, Gorontalo 96231</span></div><a class="ln" href="https://www.instagram.com/infobmkg_gorontalo/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span>infobmkg_gorontalo</span></a><a class="ln" id="appLink" href="https://play.google.com/store/apps/details?id=com.Info_BMKG" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Aplikasi Info BMKG</span></a></address>
@@ -91,14 +92,16 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--
 html{scroll-padding-top:96px}
 .mini{position:fixed;left:0;right:0;top:0;z-index:950;display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);background:linear-gradient(110deg,#0000b4 0%,#0030a8 12.5%,#00459b 25%,#00558d 37.5%,#00627f 50%,#006e6f 62.5%,#00785d 75%,#008246 87.5%,#228b22 100%);background:linear-gradient(in oklab 110deg,#0000b4,#228b22);color:#fff;transform:translateY(-130%);transition:transform .3s ease;box-shadow:0 6px 18px rgba(2,26,54,.3)}
 .mini.show{transform:none}
+.mini .mtour{flex:none;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:700;color:#fff;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);cursor:pointer;white-space:nowrap}.mini .mtour[aria-pressed=true]{background:rgba(255,255,255,.3)}
 .mini .mstripe{position:absolute;left:0;right:0;bottom:-16px}
 .mini img{width:40px;height:40px;object-fit:contain;padding:4px;background:#fff;border-radius:18%;flex:none}
 .mini .mt{font-weight:800;font-size:clamp(17px,2vw,24px);letter-spacing:.02em;white-space:nowrap}
 .mini .ml{font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .mini .mc{margin-left:auto;text-align:right;line-height:1.15;white-space:nowrap}.mini .mc small{display:block;font-size:12px;opacity:.85}.mini .mc b{font-size:clamp(18px,2vw,24px);font-variant-numeric:tabular-nums}.mini .mc i{font-style:normal;font-size:11px;font-weight:700;margin-left:4px;opacity:.85}
 @media(max-width:600px){.mini{gap:10px;padding:8px 14px}.mini img{width:32px;height:32px}.mini .ml{display:none}.mini .mc small{display:none}}
+@media(max-width:600px){.mini .mtour{padding:0;width:34px;height:34px;justify-content:center;margin-left:auto}.mini .mtour span{display:none}.mini .mtour+.mc{margin-left:0}.mini .mt{font-size:16px}}@media(max-width:380px){.mini{gap:8px;padding-inline:12px}.mini .mt{font-size:14px}.mini .mc b{font-size:16px}.mini .mtour{width:30px;height:30px}}@media(max-width:340px){.mini .mt{font-size:12.5px}.mini .mc i{display:none}}
 </style>
-<div class="mini" id="mini" aria-hidden="true"><img alt="Logo BMKG" id="mLogo"><span class="mt">BMKG GORONTALO</span><span class="ml" id="mLoc">—</span><span class="mc"><small id="mDay"></small><b id="mTime">—</b><i>WITA</i></span><div class="stripe mstripe"></div></div>
+<div class="mini" id="mini"><img alt="Logo BMKG" id="mLogo"><span class="mt">BMKG GORONTALO</span><span class="ml" id="mLoc">—</span><button class="mtour" id="mTour" type="button" aria-pressed="false" aria-label="Geser otomatis"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg><span>Geser otomatis</span></button><span class="mc"><small id="mDay"></small><b id="mTime">—</b><i>WITA</i></span><div class="stripe mstripe"></div></div>
 <style>
 .nav{position:sticky;top:0;z-index:5;background:var(--surf);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px)}
@@ -606,6 +609,21 @@ const AUTO={on:true,ms:10000,t:null};
 function autoBar(){const b=$('#aprog');b.classList.remove('run');void b.offsetWidth;if(AUTO.on)b.classList.add('run')}
 function autoStart(){clearInterval(AUTO.t);AUTO.t=null;if(AUTO.on)AUTO.t=setInterval(()=>{const i=LOC.findIndex(l=>l.id===S.sel);pick(LOC[(i+1)%LOC.length].id);autoBar()},AUTO.ms);autoBar()}
 $('#auto').addEventListener('click',()=>{AUTO.on=!AUTO.on;const b=$('#auto');b.setAttribute('aria-pressed',AUTO.on);b.textContent=AUTO.on?'Jeda putar':'Putar otomatis';autoStart()});
+
+/* geser otomatis antar sub judul tiap 15 detik */
+const TOUR={on:false,t:null,i:0,ms:15000,fix:null};
+function tourTargets(){const st=$('#sTitle');return[null,$('#now'),st&&st.closest('section'),$('#ringkas'),$('#kenyamanan'),$('#peringatan'),$('#penerbangan'),$('#gempa')]}
+function tourY(el){if(!el)return 0;const mh=($('#mini')?.offsetHeight||0)+24;const max=document.documentElement.scrollHeight-innerHeight;return Math.max(0,Math.min(max,Math.round(el.getBoundingClientRect().top+scrollY-mh)))}
+function tourStep(){const T=tourTargets();const cur=tourY(T[TOUR.i]);let n=TOUR.i;
+  for(let k=0;k<T.length;k++){n=(n+1)%T.length;if(Math.abs(tourY(T[n])-cur)>40||n===0)break}
+  TOUR.i=n;const el=T[n];scrollTo({top:tourY(el),behavior:'smooth'});
+  clearTimeout(TOUR.fix);TOUR.fix=setTimeout(()=>{const y=tourY(el);if(TOUR.on&&Math.abs(y-scrollY)>12)scrollTo({top:y,behavior:'smooth'})},1600)}
+function tourStart(){clearInterval(TOUR.t);TOUR.t=TOUR.on?setInterval(tourStep,TOUR.ms):null}
+function tourSet(on){TOUR.on=on;const tx=on?'Hentikan geser':'Geser otomatis';const tb=$('#tour');tb.setAttribute('aria-pressed',on);tb.textContent=tx;const mb=$('#mTour');mb.setAttribute('aria-pressed',on);mb.setAttribute('aria-label',tx);mb.innerHTML=(on?'<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg>')+'<span>'+tx+'</span>';try{localStorage.setItem('pcg-tour',on?'1':'0')}catch(e){}
+  if(on){const T=tourTargets();let best=0;T.forEach((el,k)=>{if(tourY(el)<=scrollY+40)best=k});TOUR.i=best}tourStart()}
+$('#tour').addEventListener('click',()=>tourSet(!TOUR.on));$('#mTour').addEventListener('click',()=>tourSet(!TOUR.on));
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{if(TOUR.on)tourStart()},{passive:true}));
+try{if(localStorage.getItem('pcg-tour')==='1')tourSet(true)}catch(e){}
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){pick(b.dataset.id);autoStart()}});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b){pick(b.dataset.id);autoStart();$('#now').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('#ref').addEventListener('click',()=>{load();quake();const f=document.querySelector('.widis iframe');if(f)f.src=f.src});
@@ -759,7 +777,7 @@ document.addEventListener('pointerdown',e=>{if(!nv.contains(e.target))nv.classLi
 {const box=document.querySelector('.widis'),fr=box&&box.querySelector('iframe'),VW=960,VH=540;
 if(box&&fr){const fit=()=>{const w=box.clientWidth;if(w>=VW){fr.style.width='100%';fr.style.height='100%';fr.style.transform='none'}else{const k=w/VW;fr.style.width=VW+'px';fr.style.height=VH+'px';fr.style.transform='scale('+k+')'}};const roW=new ResizeObserver(fit);roW.observe(box);fit()}}
 {const mini=$('#mini'),hd=document.querySelector('.hd');$('#mLogo').src=document.querySelector('.logo').src;
-const chk=()=>{const show=window.scrollY>hd.offsetHeight-40;mini.classList.toggle('show',show);mini.setAttribute('aria-hidden',!show)};
+const chk=()=>{const show=window.scrollY>hd.offsetHeight-40;mini.classList.toggle('show',show);mini.setAttribute('aria-hidden',!show);mini.inert=!show};
 addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk()}
 {let es=0,et=null;const bar=$('#eqBar');
 const show=k=>{es=k;['eqS0','eqS1'].forEach((id,n)=>$('#'+id).classList.toggle('on',n===k));document.querySelectorAll('.eqdots button').forEach(b=>b.setAttribute('aria-selected',+b.dataset.s===k));$('#eqSl').textContent=`SLIDE ${k+1} / 2`;bar.classList.remove('run');void bar.offsetWidth;bar.classList.add('run');eqMapTo(k?Q.near:Q.auto)};
