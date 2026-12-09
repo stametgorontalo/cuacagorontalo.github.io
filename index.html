@@ -673,8 +673,9 @@ function eqCard(el,q,near){if(!q){el.innerHTML='';return}
   <div class="eqsub">${isNaN(q.d)?'':Math.round(q.d).toLocaleString('id-ID')+' km dari Stamet Djalaluddin'}${q.ras?' · Dirasakan: '+esc(q.ras):''}</div>`}
 /* Peta dasar: dibuka langsung sebagai file (file://) tidak mengirim Referer, sehingga OSM/CARTO menolak; pakai Esri sebagai cadangan */
 const LOCALFILE=location.protocol==='file:';
-const baseTiles=(kind,max)=>LOCALFILE?L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/'+(kind==='light'?'Canvas/World_Light_Gray_Base':'World_Street_Map')+'/MapServer/tile/{z}/{y}/{x}',{maxZoom:Math.min(max,16),attribution:'Tiles © Esri'}):
-  (kind==='light'?L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:max,subdomains:'abcd',attribution:'© OpenStreetMap contributors © CARTO'}):L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:max,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}));
+const ESRI=(svc,max)=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/'+svc+'/MapServer/tile/{z}/{y}/{x}',{maxZoom:max,maxNativeZoom:16,attribution:'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors'});
+const baseTiles=(kind,max)=>kind==='light'||LOCALFILE?ESRI(kind==='light'?'Canvas/World_Light_Gray_Base':'World_Street_Map',max):
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:max,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
 const EQM={map:null,mk:null,home:null};
 async function eqMapTo(q){if(!q||isNaN(q.lat))return;try{await loadLeaf()}catch(e){return}
   if(!EQM.map){EQM.map=L.map('eqMap',{zoomControl:true,scrollWheelZoom:false,attributionControl:true});baseTiles('light',12).addTo(EQM.map);
