@@ -128,7 +128,7 @@ html{scroll-padding-top:96px}
 }
 .nav .ncopy{display:none}
 </style>
-<nav class="nav" aria-label="Bagian"><button type="button" class="navtab" id="navTab" aria-label="Buka menu bagian" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="wrap" style="padding-inline:max(5vw,16px)"><span class="lbl">Portal Cuaca Gorontalo</span><a href="#now">Prakiraan</a><a href="#ringkas">Ringkasan</a><a href="#kenyamanan">Indeks Kenyamanan</a><a href="#peringatan">Peringatan Dini</a><a href="#penerbangan">Penerbangan</a><a href="#gempa">Gempa Bumi</a></div><div class="ncopy" title="2026 - Stasiun Meteorologi Kelas I Djalaluddin Gorontalo"><span class="cr" aria-hidden="true">C</span><span>2026 Stamet Djalaluddin Gorontalo</span></div></nav>
+<nav class="nav" aria-label="Bagian"><button type="button" class="navtab" id="navTab" aria-label="Buka menu bagian" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="wrap" style="padding-inline:max(5vw,16px)"><span class="lbl">Portal Cuaca Gorontalo</span><a href="#now">Prakiraan</a><a href="#ringkas">Ringkasan</a><a href="#radar">Radar</a><a href="#kenyamanan">Indeks Kenyamanan</a><a href="#peringatan">Peringatan Dini</a><a href="#penerbangan">Penerbangan</a><a href="#gempa">Gempa Bumi</a></div><div class="ncopy" title="2026 - Stasiun Meteorologi Kelas I Djalaluddin Gorontalo"><span class="cr" aria-hidden="true">C</span><span>2026 Stamet Djalaluddin Gorontalo</span></div></nav>
 
 <style>
 .main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:stretch}
@@ -251,6 +251,40 @@ html{scroll-padding-top:96px}
     <div class="ph"><h2 id="gH">Ringkasan 24 Jam Ke Depan</h2></div>
     <div class="pdays" id="pdays" role="group" aria-label="Pilih hari" hidden></div>
     <div class="grid" id="grid"></div>
+  </div>
+</section>
+<section class="band sec2" id="radar">
+  <style>
+  .rdbox{position:relative;height:clamp(380px,56vh,560px);margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 8px 24px rgba(10,76,143,.08);background:light-dark(#e6ebef,#0f2233);z-index:0}
+  .rdbox #rdMap{position:absolute;inset:0}
+  .rdsrc{position:absolute;top:10px;left:10px;z-index:500;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:99px;background:rgba(255,255,255,.94);color:#14324f;font-size:12.5px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+  .rdsrc img{width:22px;height:26px;object-fit:contain}
+  .rdctl{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);z-index:500;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:99px;background:rgba(255,255,255,.95);color:#14324f;box-shadow:0 4px 14px rgba(0,0,0,.2);width:min(460px,calc(100% - 24px))}
+  .rdctl button{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer}
+  .rdctl input{flex:1;min-width:0;accent-color:var(--blue)}
+  .rdctl .t{flex:none;text-align:right;line-height:1.15;font-variant-numeric:tabular-nums}.rdctl .t b{display:block;font-size:15px}.rdctl .t small{font-size:11px;color:#5a6b7b;font-weight:600}
+  .rdleg{position:absolute;left:0;right:0;bottom:0;z-index:500;display:flex;align-items:flex-end;gap:16px;padding:10px 16px;background:rgba(32,32,32,.88);color:#fff;font-size:12px;overflow-x:auto;scrollbar-width:none}
+  .rdleg::-webkit-scrollbar{display:none}
+  .rdleg>b{font-size:14px;font-weight:600;align-self:center;white-space:nowrap}
+  .rdleg span{display:flex;flex-direction:column;gap:4px;white-space:nowrap}.rdleg span i{display:flex;height:10px;border-radius:2px;overflow:hidden}.rdleg span i u{width:14px}
+  #rdMap .leaflet-bottom.leaflet-right{top:0;bottom:auto}#rdMap .leaflet-bottom.leaflet-right .leaflet-control{margin:0;border-radius:0 0 0 6px}
+  #rdMap .leaflet-top.leaflet-left{top:46px}
+  #rdMap .leaflet-control-attribution{max-width:calc(100% - 190px);text-align:right;line-height:1.35}
+  @media(max-width:600px){#rdMap .leaflet-control-attribution{font-size:9px;max-width:calc(100% - 170px)}}
+  @media(max-width:600px){.rdctl{bottom:66px;gap:8px;padding:5px 10px 5px 5px}.rdctl .t b{font-size:13px}.rdleg{gap:12px;padding:8px 12px}.rdleg>b{display:none}.rdleg span i u{width:11px}}
+  </style>
+  <div class="wrap">
+    <div class="ph"><h2>Radar Cuaca</h2></div>
+    <div class="rdbox"><div id="rdMap" role="img" aria-label="Peta radar cuaca wilayah Gorontalo"></div>
+      <a class="rdsrc" href="https://www.bmkg.go.id/cuaca/radar" target="_blank" rel="noopener"><img id="rdLogo" alt="Logo BMKG">Radar Cuaca BMKG</a>
+      <div class="rdctl"><button type="button" id="rdPlay" aria-label="Jeda animasi radar"></button><input type="range" id="rdRng" min="0" max="0" value="0" aria-label="Waktu radar"><div class="t"><b id="rdT">—</b><small id="rdD"></small></div></div>
+      <div class="rdleg"><b>Kategori Hujan</b>
+        <span><i><u style="background:#07fef6"></u><u style="background:#0095ff"></u><u style="background:#0002fe"></u></i>Sangat Ringan</span>
+        <span><i><u style="background:#01fe03"></u><u style="background:#00c703"></u><u style="background:#009902"></u></i>Ringan</span>
+        <span><i><u style="background:#fffe00"></u><u style="background:#ffc801"></u></i>Sedang</span>
+        <span><i><u style="background:#ff7707"></u><u style="background:#fb0103"></u></i>Lebat</span>
+        <span><i><u style="background:#c90002"></u><u style="background:#980001"></u><u style="background:#ff00ff"></u><u style="background:#9800fe"></u></i>Sangat Lebat</span></div>
+    </div>
   </div>
 </section>
 <section class="band sec2" id="kenyamanan">
@@ -721,7 +755,7 @@ $('#auto').addEventListener('click',()=>{AUTO.on=!AUTO.on;const b=$('#auto');b.s
 
 /* geser otomatis antar sub judul tiap 15 detik */
 const TOUR={on:false,t:null,i:0,ms:15000,fix:null};
-function tourTargets(){const st=$('#sTitle');return[null,$('#now'),st&&st.closest('section'),$('#ringkas'),$('#kenyamanan'),$('#peringatan'),$('#penerbangan'),$('#gempa')]}
+function tourTargets(){const st=$('#sTitle');return[null,$('#now'),st&&st.closest('section'),$('#ringkas'),$('#radar'),$('#kenyamanan'),$('#peringatan'),$('#penerbangan'),$('#gempa')]}
 function tourY(el){if(!el)return 0;const mh=($('#mini')?.offsetHeight||0)+24;const max=document.documentElement.scrollHeight-innerHeight;return Math.max(0,Math.min(max,Math.round(el.getBoundingClientRect().top+scrollY-mh)))}
 function tourStep(){const T=tourTargets();const cur=tourY(T[TOUR.i]);let n=TOUR.i;
   for(let k=0;k<T.length;k++){n=(n+1)%T.length;if(Math.abs(tourY(T[n])-cur)>40||n===0)break}
@@ -905,6 +939,42 @@ setInterval(()=>{const age=Date.now()-lastLoad;if(age>=(S.live?15*60e3:2*60e3))r
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastLoad>5*60e3)reload()});
 setInterval(()=>{if(Q.live)quake()},5*60e3);
 setInterval(peringatan,60e3);setInterval(bandara,5*60e3);setInterval(pdCheck,15e3);
+/* ================= RADAR CUACA (sama dengan www.bmkg.go.id/cuaca/radar) ================= */
+const RD={page:'https://www.bmkg.go.id/cuaca/radar',wms:'https://www.bmkg.go.id/cuaca/radar/wms',style:'CMAX_dBZ',fr:[],lay:{},i:0,play:true,t:null,map:null,vis:false,key:''};
+const IC_PLAY='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',IC_PAUSE='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+const rdUtc=ts=>Date.UTC(+ts.slice(0,4),+ts.slice(4,6)-1,+ts.slice(6,8),+ts.slice(8,10),+ts.slice(10,12));
+const rdName=ts=>'sidarma_mosaic_cmax:Indonesia_'+ts;
+const rdTs=t=>{const d=new Date(t),z=x=>String(x).padStart(2,'0');return`${d.getUTCFullYear()}${z(d.getUTCMonth()+1)}${z(d.getUTCDate())}${z(d.getUTCHours())}${z(d.getUTCMinutes())}`};
+const rdProbe=ts=>new Promise(ok=>{const i=new Image(),tm=setTimeout(()=>ok(false),8000);i.onload=()=>{clearTimeout(tm);ok(true)};i.onerror=()=>{clearTimeout(tm);ok(false)};
+  i.src=RD.wms+'?service=WMS&request=GetMap&layers='+encodeURIComponent(rdName(ts))+'&styles='+RD.style+'&format=image%2Fpng&transparent=true&version=1.1.1&width=8&height=8&srs=EPSG%3A3857&bbox=13650000,60000,13660000,70000'});
+async function rdGuess(){const n=Math.floor(Date.now()/3e5)*3e5;for(let k=0;k<8;k++){const t=n-k*3e5;if(await rdProbe(rdTs(t))){const o=[];for(let j=12;j>=0;j--){const ts=rdTs(t-j*3e5);o.push({name:rdName(ts),ts})}return o}}return null}
+async function rdList(){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
+  try{const r=await fetch(RD.page,{signal:ac.signal,cache:'no-store'});if(!r.ok)throw 0;const h=await r.text();const m=h.match(/<script[^>]*id="__NUXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);if(!m)throw 0;
+    const root=unflat(JSON.parse(m[1]));let f=null;(function walk(o,d){if(f||!o||typeof o!=='object'||d>8)return;if(Array.isArray(o.layers)&&o.layers.length&&o.layers[0]&&o.layers[0].name){f=o;return}for(const k in o)walk(o[k],d+1)})(root,0);if(!f)throw 0;
+    if(f.style)RD.style=String(f.style);if(f.wmsUrl)RD.wms=new URL(String(f.wmsUrl),RD.page).href;
+    return f.layers.filter(x=>/^\d{12}$/.test(String(x.timestamp||''))).map(x=>({name:String(x.name),ts:String(x.timestamp)})).sort((a,b)=>a.ts.localeCompare(b.ts)).slice(-13)}
+  catch(e){return null}finally{clearTimeout(tm)}}
+function rdLayer(k){const f=RD.fr[k];if(!f)return null;if(!RD.lay[f.name])RD.lay[f.name]=L.tileLayer.wms(RD.wms,{layers:f.name,styles:RD.style,format:'image/png',transparent:true,version:'1.1.1',opacity:0,maxZoom:12,attribution:'Radar © <a href="https://www.bmkg.go.id/cuaca/radar" target="_blank" rel="noopener">BMKG</a>'}).addTo(RD.map);return RD.lay[f.name]}
+function rdShow(k){if(!RD.fr.length)return;RD.i=(k+RD.fr.length)%RD.fr.length;
+  RD.fr.forEach((f,j)=>{const l=RD.lay[f.name];if(l)l.setOpacity(j===RD.i?.82:0)});const cur=rdLayer(RD.i);if(cur)cur.setOpacity(.82);if(RD.play)rdLayer(RD.i+1);
+  const d=new Date(rdUtc(RD.fr[RD.i].ts));$('#rdT').textContent=fmtW(d,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).replace(':','.')+' WITA';
+  $('#rdD').textContent=fmtW(d,{day:'numeric',month:'short',year:'numeric'}).toUpperCase();$('#rdRng').value=RD.i}
+function rdTimer(){clearTimeout(RD.t);if(!RD.play||!RD.vis||RD.fr.length<2)return;RD.t=setTimeout(()=>{rdShow(RD.i+1);rdTimer()},RD.i===RD.fr.length-1?2500:700)}
+function rdSetPlay(on){RD.play=on;const b=$('#rdPlay');b.innerHTML=on?IC_PAUSE:IC_PLAY;b.setAttribute('aria-label',on?'Jeda animasi radar':'Putar animasi radar');rdTimer()}
+async function radar(){
+  try{await loadLeaf()}catch(e){return}
+  if(!RD.map){RD.map=L.map('rdMap',{scrollWheelZoom:false,zoomSnap:.5,maxZoom:12});RD.map.fitBounds([[-0.35,121.1],[1.45,123.6]]);baseTiles('light',12).addTo(RD.map);
+    L.circleMarker(HOME,{radius:4,color:'#0a4c8f',weight:2,fillColor:'#fff',fillOpacity:1}).bindTooltip(tipEl('Stamet Djalaluddin')).addTo(RD.map);
+    const lg=document.querySelector('img.logo');if(lg)$('#rdLogo').src=lg.src;
+    new IntersectionObserver(es=>{RD.vis=es.some(e=>e.isIntersecting);rdTimer()}).observe($('#rdMap'))}
+  const fr=await rdList()||await rdGuess();if(!fr||!fr.length)return;
+  const key=fr.map(f=>f.name).join();if(key===RD.key)return;RD.key=key;
+  const keep=new Set(fr.map(f=>f.name));Object.keys(RD.lay).forEach(n=>{if(!keep.has(n)){RD.map.removeLayer(RD.lay[n]);delete RD.lay[n]}});
+  RD.fr=fr;$('#rdRng').max=fr.length-1;rdShow(fr.length-1);rdTimer()}
+$('#rdPlay').addEventListener('click',()=>rdSetPlay(!RD.play));
+$('#rdRng').addEventListener('input',e=>{rdSetPlay(false);rdShow(+e.target.value)});
+rdSetPlay(true);radar();setInterval(radar,5*60e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden)radar()});
+
 }
 </script>
 </body>
