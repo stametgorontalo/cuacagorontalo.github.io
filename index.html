@@ -109,18 +109,23 @@ html{scroll-padding-top:96px}
 .nav a:hover{background:var(--card)}
 @media(max-width:999px){.nav{position:static}}
 .nav .lbl{display:none}
+.navtab{display:none}
 .nav a.on{background:var(--blue);color:#fff}
 @media(min-width:1000px){
   .nav{position:fixed;left:0;top:0;bottom:0;width:220px;border-bottom:0;border-right:1px solid var(--line);background:linear-gradient(180deg,light-dark(rgba(227,238,250,.96),rgba(10,22,38,.96)),light-dark(rgba(228,245,234,.96),rgba(10,26,19,.96)));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:1000;overflow:visible;transform:translateX(-208px);transition:transform .25s ease,box-shadow .25s ease}
-  .nav::after{content:"";position:absolute;right:3px;top:50%;width:5px;height:56px;margin-top:-28px;border-radius:3px;background:var(--blue2);opacity:.55}
   .nav:hover,.nav:focus-within,.nav.open{transform:none;box-shadow:8px 0 28px rgba(10,40,80,.18)}
-  .nav:hover::after,.nav:focus-within::after,.nav.open::after{opacity:0}
+  .navtab{display:flex!important;position:absolute;left:100%;top:50%;transform:translateY(-50%);align-items:center;justify-content:center;width:24px;height:64px;padding:0;border:1px solid light-dark(rgba(10,60,140,.16),rgba(255,255,255,.18));border-left:0;border-radius:0 14px 14px 0;background:light-dark(rgba(0,48,168,.08),rgba(255,255,255,.08));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:light-dark(rgba(10,61,145,.75),rgba(207,226,255,.8));cursor:pointer;transition:opacity .2s ease,background .2s ease,color .2s ease}
+  .navtab:hover{background:light-dark(rgba(0,48,168,.16),rgba(255,255,255,.16));color:light-dark(#0a3d91,#fff)}
+  .navtab.hint{animation:navhint 1.6s ease-in-out 4}
+  @keyframes navhint{0%,100%{margin-left:0}50%{margin-left:7px}}
+  @media(prefers-reduced-motion:reduce){.navtab.hint{animation:none}}
+  .nav:hover .navtab,.nav:focus-within .navtab,.nav.open .navtab{opacity:0;pointer-events:none}
   .nav .wrap{flex-direction:column;overflow:visible;gap:4px;padding:22px 16px!important;max-width:none}
   .nav .lbl{display:block;font-size:13px;font-weight:700;color:var(--mute);padding:0 12px 8px;border-bottom:1px solid var(--line);margin-bottom:8px}
   .nav a{padding:12px 14px;border-radius:10px;font-size:16px}
 }
 </style>
-<nav class="nav" aria-label="Bagian"><div class="wrap" style="padding-inline:max(5vw,16px)"><span class="lbl">Portal Cuaca Gorontalo</span><a href="#now">Prakiraan</a><a href="#ringkas">Ringkasan</a><a href="#kenyamanan">Indeks Kenyamanan</a><a href="#peringatan">Peringatan Dini</a><a href="#penerbangan">Penerbangan</a><a href="#gempa">Gempa Bumi</a></div></nav>
+<nav class="nav" aria-label="Bagian"><button type="button" class="navtab" id="navTab" aria-label="Buka menu bagian" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="wrap" style="padding-inline:max(5vw,16px)"><span class="lbl">Portal Cuaca Gorontalo</span><a href="#now">Prakiraan</a><a href="#ringkas">Ringkasan</a><a href="#kenyamanan">Indeks Kenyamanan</a><a href="#peringatan">Peringatan Dini</a><a href="#penerbangan">Penerbangan</a><a href="#gempa">Gempa Bumi</a></div></nav>
 
 <style>
 .main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:stretch}
@@ -138,6 +143,24 @@ html{scroll-padding-top:96px}
 .ph p{margin:0;color:var(--mute);font-size:14px}
 .fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .fig.sm{min-height:120px}
+.gw{padding:22px 24px 16px}
+.gw-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.gw-now{display:flex;align-items:center;gap:10px}.gw-now svg{width:76px;height:76px;flex:none}
+.gw-t{display:flex;align-items:flex-start;line-height:1}.gw-t b{font-size:60px;font-weight:500;letter-spacing:-.02em}.gw-t span{font-size:20px;margin-top:6px;margin-left:2px}
+.gw-k{font-size:14px;color:var(--mute);line-height:1.55;margin-left:10px}.gw-k b{color:var(--ink);font-weight:600}
+.gw-r{text-align:right;display:flex;flex-direction:column;line-height:1.35}.gw-r b{font-size:24px;font-weight:600}.gw-r span{color:var(--mute);font-size:17px}
+.gw-tabs{display:flex;gap:0;margin:14px 0 4px;border-bottom:1px solid var(--line)}
+.gw-tabs button{font:inherit;font-size:15px;background:none;border:0;padding:10px 16px 9px;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;position:relative}
+.gw-tabs button+button::before{content:'';position:absolute;left:0;top:12px;bottom:12px;border-left:1px solid var(--line)}
+.gw-tabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:#f4b400}
+.gw-fig{position:relative;height:190px;margin-top:6px}.gw-fig svg{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+.gw-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px;margin-top:8px}
+.gw-days button{font:inherit;background:none;border:0;border-radius:12px;padding:10px 6px 12px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.gw-days button:hover{background:light-dark(#f1f3f6,#16253d)}.gw-days button[aria-pressed=true]{background:light-dark(#e9edf3,#1c2d48)}
+.gw-days .dn{font-size:16px;font-weight:600}.gw-days svg{width:46px;height:46px}.gw-days .tt{font-size:15px}.gw-days .tt span{color:var(--mute);margin-left:6px}
+@media(max-width:600px){.gw{padding:16px 12px 10px}.gw-now svg{width:56px;height:56px}.gw-t b{font-size:46px}.gw-k{font-size:13px;margin-left:4px}.gw-r{text-align:left;width:100%;flex-direction:row;flex-wrap:wrap;gap:0 8px}.gw-r b{font-size:17px}.gw-r span{font-size:15px}
+  .gw-tabs button{padding:9px 10px;font-size:14px}.gw-fig{height:170px}.gw-days .dn{font-size:14px}.gw-days svg{width:38px;height:38px}.gw-days .tt{font-size:13px}}
+
 .gpan{padding:14px 14px 8px}.gsc{overflow-x:auto;overscroll-behavior-x:contain}.gin{min-width:100%}
 .fig.gT{min-height:300px}.fig.gR{min-height:130px}
 @media(max-width:600px){.fig.gT{min-height:270px}.gpan{padding:10px 8px 6px}}
@@ -193,12 +216,16 @@ html{scroll-padding-top:96px}
 </style>
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="ph" style="margin-bottom:10px"><h2 id="sTitle">Per 3 Jam</h2><p>Suhu (°C) dan curah hujan (mm) per 3 jam, WITA</p></div>
-    <div class="panel gpan"><div class="gsc" id="gsc"><div class="gin" id="gin">
-      <div class="fig gT" id="figT"><svg id="svgT" role="img" aria-label="Grafik suhu dan cuaca per 3 jam"></svg><div class="tip" id="tip"></div></div>
-      <div class="cap">Curah hujan (mm/3 jam)</div>
-      <div class="fig sm gR" id="figR"><svg id="svgR" role="img" aria-label="Grafik curah hujan per 3 jam"></svg></div>
-    </div></div></div>
+    <div class="ph" style="margin-bottom:10px"><h2 id="sTitle">Per 3 Jam</h2></div>
+    <div class="panel gw" id="gw">
+      <div class="gw-top">
+        <div class="gw-now"><span id="gwIco"></span><div class="gw-t num"><b id="gwT">—</b><span>°C</span></div><div class="gw-k" id="gwK"></div></div>
+        <div class="gw-r"><b>Cuaca</b><span id="gwDay">—</span><span id="gwDesc">—</span></div>
+      </div>
+      <div class="gw-tabs" role="tablist" id="gwTabs"><button type="button" role="tab" data-m="t" aria-selected="true">Suhu</button><button type="button" role="tab" data-m="p" aria-selected="false">Curah hujan</button><button type="button" role="tab" data-m="w" aria-selected="false">Angin</button></div>
+      <div class="gw-fig" id="gwFig"><svg id="gwSvg" role="img" aria-label="Grafik prakiraan per 3 jam"></svg></div>
+      <div class="gw-days" id="gwDays"></div>
+    </div>
   </div>
 </section>
 
@@ -534,39 +561,42 @@ function renderNow(){
   $('#nVal').textContent=`Berlaku ${dayLbl(x.d)} pukul ${hh(x.h)} WITA · diambil ${S.got?S.got.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'—'}`;
   $('#sTitle').textContent='Per 3 Jam · '+l.name;
 }
+const G={m:'t',day:0,k:0};
+const HARIP=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+function gwDays(it){const{i:cur}=win(it);return[{d:it[cur].d,r:it.slice(cur,cur+8)},...[...new Set(it.map(x=>x.d))].filter(d=>d>it[cur].d).map(d=>({d,r:it.filter(x=>x.d===d)}))].slice(0,4)}
 function drawG(){
-  const it=S.data[S.sel];if(!it)return;const{i:cur}=win(it);const n=it.length;
-  const gsc=$('#gsc'),gin=$('#gin');const minStep=innerWidth<=600?40:34;gin.style.width=Math.max(gsc.clientWidth,n*minStep+40)+'px';
-  const sv=$('#svgT'),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
-  const L=30,R=10,step=(W-L-R)/n,X=k=>L+(k+.5)*step,isz=Math.max(18,Math.min(34,step*.8));
-  const DY=14,IY=24,T=IY+isz+26,B=24,ih=H-T-B;
-  const tmin=Math.floor(Math.min(...it.map(x=>x.t))-1),tmax=Math.ceil(Math.max(...it.map(x=>x.t))+1),Y=v=>T+ih-(v-tmin)/(tmax-tmin)*ih;
-  let g='';const tk=[];for(let v=tmin;v<=tmax;v++)if((tmax-tmin)>8?v%2===0:true)tk.push(v);
-  tk.forEach(v=>g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v}</text>`);
-  g+=`<rect x="${L+cur*step}" y="${IY-4}" width="${step}" height="${H-B-IY+4}" rx="6" fill="var(--blue2)" opacity=".09"/>`;
-  it.forEach((x,k)=>{if(k===0||x.d!==it[k-1].d){const xx=L+k*step,seg=it.filter(z=>z.d===x.d).length*step;if(k)g+=`<line x1="${xx}" x2="${xx}" y1="2" y2="${T+ih}" stroke="var(--line)" stroke-dasharray="3 3"/>`;
-      const lb=dayLbl(x.d);g+=`<text x="${xx+5}" y="${DY}" font-size="12" font-weight="700" fill="var(--ink)">${esc(seg>=110?lb:lb.split(' ').slice(0,2).join(' '))}</text>`}
-    g+=icon(cat(x.desc),night(x.h)).replace('<svg ',`<svg x="${(X(k)-isz/2).toFixed(1)}" y="${IY}" width="${isz.toFixed(1)}" height="${isz.toFixed(1)}" `);
-    g+=`<text x="${X(k)}" y="${H-6}" text-anchor="middle" font-size="11" fill="${k===cur?'var(--ink)':'var(--mute)'}" font-weight="${k===cur?700:400}">${String(x.h).padStart(2,'0')}</text>`});
-  g+=`<path d="${it.map((x,k)=>(k?'L':'M')+X(k).toFixed(1)+' '+Y(x.t).toFixed(1)).join('')}" fill="none" stroke="var(--blue2)" stroke-width="2.5" stroke-linejoin="round"/>`;
-  it.forEach((x,k)=>{g+=`<circle cx="${X(k)}" cy="${Y(x.t)}" r="${k===cur?5:3.5}" fill="var(--blue2)" stroke="var(--bg)" stroke-width="2"/>`;
-    g+=`<text x="${X(k)}" y="${Y(x.t)-10}" text-anchor="middle" font-size="12" font-weight="${k===cur?800:600}" fill="var(--ink)">${x.t}°</text>`});
-  g+=`<line id="vr" x1="0" x2="0" y1="${IY}" y2="${T+ih}" stroke="var(--mute)" opacity="0"/>`;
+  const it=S.data[S.sel];if(!it)return;const days=gwDays(it);if(G.day>=days.length)G.day=0;const D=days[G.day],r=D.r;if(!r.length)return;if(G.k>=r.length)G.k=0;
+  const today=fmtW(new Date(),{year:'numeric',month:'2-digit',day:'2-digit'}).split('/').reverse().join('-');
+  const nmDay=(d,full)=>{if(d===today)return'Hari ini';const[y,m,dd]=d.split('-').map(Number);const w=new Date(Date.UTC(y,m-1,dd)).getUTCDay();return full?HARIP[w]:HARIP[w].slice(0,3)};
+  const x=r[G.k];
+  $('#gwIco').innerHTML=icon(cat(x.desc),night(x.h));$('#gwT').textContent=x.t;
+  $('#gwK').innerHTML=`Curah hujan: <b>${x.tp} mm</b><br>Kelembapan: <b>${x.hu}%</b><br>Angin: <b>${esc(x.ws)} km/jam</b>`;
+  $('#gwDay').textContent=`${nmDay(x.d,true)}, ${hh(x.h)}`;$('#gwDesc').textContent=x.desc;
+  [...$('#gwTabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.m===G.m));
+  const sv=$('#gwSvg'),W=sv.clientWidth,H=sv.clientHeight;if(!W)return;const n=r.length,step=W/n,X=k=>(k+.5)*step,base=H-34;
+  let g='';
+  if(G.m==='t'){const vs=r.map(z=>z.t),lo=Math.min(...vs)-3,hi=Math.max(...vs)+1,top=30,Y=v=>base-(v-lo)/(hi-lo)*(base-top);
+    const pts=r.map((z,k)=>[X(k),Y(z.t)]),line=`M0 ${pts[0][1].toFixed(1)} `+pts.map(p=>`L${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ')+` L${W} ${pts[n-1][1].toFixed(1)}`;
+    g+=`<path d="${line} L${W} ${base} L0 ${base}Z" fill="light-dark(#fef4d6,#3a3214)"/><path d="${line}" fill="none" stroke="#f4b400" stroke-width="2.5" stroke-linejoin="round"/>`;
+    r.forEach((z,k)=>g+=`<text x="${X(k)}" y="${Y(z.t)-12}" text-anchor="middle" font-size="13" font-weight="${k===G.k?700:500}" fill="${k===G.k?'var(--ink)':'var(--mute)'}">${z.t}</text>`);
+    g+=`<circle cx="${pts[G.k][0]}" cy="${pts[G.k][1]}" r="5" fill="#f4b400" stroke="var(--surf)" stroke-width="2"/>`}
+  else if(G.m==='p'){const mx=Math.max(2,...r.map(z=>z.tp)),top=30;
+    g+=`<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
+    r.forEach((z,k)=>{const h=z.tp>0?Math.max(3,z.tp/mx*(base-top)):0,bw=Math.min(36,step*.55);if(h)g+=`<rect x="${X(k)-bw/2}" y="${base-h}" width="${bw}" height="${h}" rx="3" fill="${k===G.k?'#1a73e8':'light-dark(#8ab4f8,#5b8fd6)'}"/>`;
+      g+=`<text x="${X(k)}" y="${base-h-8}" text-anchor="middle" font-size="13" font-weight="${k===G.k?700:500}" fill="${k===G.k?'var(--ink)':'var(--mute)'}">${z.tp>0?z.tp+' mm':'0'}</text>`})}
+  else{r.forEach((z,k)=>{const a=(DEG[z.wd]??0)+180,cy=base/2+12,sz=Math.min(30,10+(+z.ws||0)*0.9);
+      g+=`<g transform="translate(${X(k)} ${cy}) rotate(${a})"><path d="M0 ${-sz/2}L${sz*.32} ${sz*.12}H${sz*.1}V${sz/2}H${-sz*.1}V${sz*.12}H${-sz*.32}Z" fill="${k===G.k?'var(--ink)':'var(--mute)'}"/></g>`;
+      g+=`<text x="${X(k)}" y="${cy+32}" text-anchor="middle" font-size="12.5" font-weight="${k===G.k?700:500}" fill="${k===G.k?'var(--ink)':'var(--mute)'}">${esc(z.ws)}${step>=78?' km/jam':''}</text>`})}
+  if(G.m!=='t')g+=`<rect x="${G.k*step+2}" y="4" width="${step-4}" height="${base-2}" rx="8" fill="var(--blue2)" opacity=".07"/>`;
+  r.forEach((z,k)=>g+=`<text x="${X(k)}" y="${H-8}" text-anchor="middle" font-size="13" fill="${k===G.k?'var(--ink)':'var(--mute)'}" font-weight="${k===G.k?700:400}">${hh(z.h)}</text>`);
   sv.innerHTML=g;
-  const sr=$('#svgR'),RH=sr.clientHeight,rt=16,rb=6,rih=RH-rt-rb,mx=Math.max(5,Math.ceil(Math.max(...it.map(x=>x.tp))));let r='';
-  [0,mx/2,mx].forEach(v=>{const y=rt+rih-v/mx*rih;r+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-6}" y="${Math.min(RH-1,y+4)}" text-anchor="end" font-size="11" fill="var(--mute)">${+v.toFixed(1)}</text>`});
-  r+=`<rect x="${L+cur*step}" y="0" width="${step}" height="${RH}" rx="6" fill="var(--blue2)" opacity=".09"/>`;
-  it.forEach((x,k)=>{if(x.tp>0){const h=Math.max(2,x.tp/mx*rih),bw=Math.max(6,Math.min(22,step-8)),y=rt+rih-h,c=Math.min(4,h,bw/2);
-    r+=`<path d="M${X(k)-bw/2} ${rt+rih}V${y+c}q0-${c} ${c}-${c}h${bw-2*c}q${c} 0 ${c} ${c}V${rt+rih}z" fill="var(--rain)"/><text x="${X(k)}" y="${y-4}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">${x.tp}</text>`}});
-  sr.innerHTML=r;
-  const tip=$('#tip');
-  const move=e=>{const b=sv.getBoundingClientRect(),px=e.clientX-b.left,k=Math.max(0,Math.min(n-1,Math.floor((px-L)/step))),x=it[k];
-    const vr=sv.querySelector('#vr');vr.setAttribute('x1',X(k));vr.setAttribute('x2',X(k));vr.setAttribute('opacity','.6');
-    tip.innerHTML=`<b>${esc(dayLbl(x.d))}, ${hh(x.h)} WITA</b>${esc(x.desc)}<br>Suhu ${x.t}°C · RH ${x.hu}%<br>Hujan ${x.tp} mm · Angin ${esc(x.ws)} km/jam dari ${esc(ARAH[x.wd]||x.wd)}`;
-    tip.style.display='block';const tw=tip.offsetWidth;let lx=X(k)+12;if(lx+tw>W)lx=X(k)-tw-12;tip.style.left=Math.max(0,lx)+'px';tip.style.top=(IY+isz+4)+'px'};
-  sv.onpointermove=move;sv.onpointerdown=move;sv.onpointerleave=()=>{tip.style.display='none';const vr=sv.querySelector('#vr');if(vr)vr.setAttribute('opacity','0')};
-  if(!drawG.done&&gin.offsetWidth>gsc.clientWidth){gsc.scrollLeft=Math.max(0,X(cur)-gsc.clientWidth/3)}drawG.done=true;
+  sv.onclick=sv.onpointermove=e=>{if(e.type==='pointermove'&&e.pointerType!=='mouse')return;const b=sv.getBoundingClientRect(),k=Math.max(0,Math.min(n-1,Math.floor((e.clientX-b.left)/step)));if(k!==G.k){G.k=k;drawG()}};
+  $('#gwDays').innerHTML=days.map((o,i)=>{if(i===0){const td=o.r.filter(z=>z.d===o.d);if(td.length)o={d:o.d,r:td}}const w=o.r.reduce((a,z)=>{const v=sev(cat(z.desc));return(!a||v>a.v||(v===a.v&&z.tp>a.z.tp))?{v,z}:a},null);const rep=w.v>=2?w.z:o.r.reduce((a,z)=>Math.abs(z.h-13)<Math.abs(a.h-13)?z:a,o.r[0]);
+    const tx=Math.max(...o.r.map(z=>z.t)),tn=Math.min(...o.r.map(z=>z.t));
+    return`<button type="button" data-i="${i}" aria-pressed="${i===G.day}" title="${esc(dayLbl(o.d))}"><span class="dn">${esc(nmDay(o.d))}</span>${icon(cat(rep.desc),i===0&&night(rep.h))}<span class="tt num">${tx}°<span>${tn}°</span></span></button>`}).join('');
 }
+$('#gwTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G.m=b.dataset.m;drawG()});
+$('#gwDays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G.day=+b.dataset.i;G.k=0;drawG()});
 function renderDays(){
   const it=S.data[S.sel];if(!it)return;const{i:cur}=win(it);const curD=it[cur]&&it[cur].d;
   const today=fmtW(new Date(),{year:'numeric',month:'2-digit',day:'2-digit'}).split('/').reverse().join('-');
@@ -676,11 +706,11 @@ function hiOf(id){const it=S.data[id];if(!it||!it.length)return null;const{i}=wi
 const HIM={map:null,lay:null};
 function renderHI(){
   const l=LOC.find(z=>z.id===S.sel),h=hiOf(S.sel);if(!h)return;const good=h.g<32,[lvl,,desc]=h.c;
-  const tips=good?[['walk','Enjoy outdoor activities'],['win',"It's okay to open windows"]]:[['nowalk','Outdoor activities is not recommended'],['close','Close all windows'],['fan','Use Air Conditioner or fans is recommended'],['drop','Stay Hydrated'],['heart','Monitor for signs of heat-related illness']];
+  const tips=good?[['walk','Nikmati aktivitas di luar ruangan'],['win','Jendela boleh dibuka']]:[['nowalk','Aktivitas di luar ruangan tidak disarankan'],['close','Tutup semua jendela'],['fan','Gunakan AC atau kipas angin'],['drop','Cukupi minum air'],['heart','Waspadai tanda gangguan akibat panas']];
   $('#hiCard').className='hicard'+(good?'':' hibad');
   $('#hiCard').innerHTML=`<h3>${HIS.leaf}Indeks Kenyamanan</h3><div class="hiloc">${esc(l.name)} · ${esc(dayLbl(h.x.d))}, ${hh(h.x.h)} WITA</div>
-   <div class="hibox ${good?'good':'bad'}">${good?HIS.smile:HIS.frown}<div class="q">${good?'Good':'Bad'} Heat Index Quality</div><div class="v num">${esc(lvl)} - ${h.g.toFixed(1)} °C</div></div>
-   ${good?'':'<div class="hirec">Health Recomendation</div>'}<div class="hitips">${tips.map(([k,t])=>`<div>${HIS[k]}<span>${esc(t)}</span></div>`).join('')}</div>
+   <div class="hibox ${good?'good':'bad'}">${good?HIS.smile:HIS.frown}<div class="q">Indeks Panas ${good?'Baik':'Buruk'}</div><div class="v num">${esc(lvl)} - ${h.g.toFixed(1)} °C</div></div>
+   ${good?'':'<div class="hirec">Rekomendasi Kesehatan</div>'}<div class="hitips">${tips.map(([k,t])=>`<div>${HIS[k]}<span>${esc(t)}</span></div>`).join('')}</div>
    <div class="hidesc">${esc(desc)}<br><small style="color:var(--mute)">Suhu ${h.x.t}°C · kelembapan ${h.x.hu}%</small></div>`;
   hiMap();
 }
@@ -806,6 +836,10 @@ function tick(){const d=new Date();{const m=document.getElementById('mTime');if(
 tick();setInterval(tick,1000);
 {const links=[...document.querySelectorAll('.nav a')];const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-35% 0px -60% 0px'});links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)io.observe(t)})}
 {const nv=document.querySelector('.nav');let tm=null;
+const tab=document.getElementById('navTab');const seen=()=>{try{localStorage.setItem('pcg-navhint','1')}catch(e){}tab.classList.remove('hint')};
+try{if(localStorage.getItem('pcg-navhint')!=='1')tab.classList.add('hint')}catch(e){}
+tab.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();clearTimeout(tm);nv.classList.add('open');seen();const a=nv.querySelector('a');if(a)a.focus({preventScroll:true})});
+new MutationObserver(()=>{const o=nv.classList.contains('open');tab.setAttribute('aria-expanded',o);if(o)seen()}).observe(nv,{attributes:true,attributeFilter:['class']});
 nv.addEventListener('pointerenter',()=>{clearTimeout(tm);nv.classList.add('open')});
 nv.addEventListener('pointerleave',()=>{tm=setTimeout(()=>nv.classList.remove('open'),250)});
 nv.addEventListener('click',e=>{if(innerWidth>=1000&&!nv.classList.contains('open')&&e.pointerType!=='mouse'){e.preventDefault();nv.classList.add('open')}else if(e.target.closest('a'))setTimeout(()=>nv.classList.remove('open'),300)},true);
@@ -822,7 +856,7 @@ const start=()=>{clearInterval(et);et=setInterval(()=>show((es+1)%2),10000)};
 document.querySelector('.eqdots').addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(+b.dataset.s);start()}});
 show(0);start()}
 LOC.forEach(l=>S.data[l.id]=parseSnap(l.id));if(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))$('#appLink').href='https://apps.apple.com/id/app/info-bmkg/id1114372539';
-new ResizeObserver(()=>drawG()).observe($('#gsc'));
+new ResizeObserver(()=>drawG()).observe($('#gwFig'));
 render();load();autoStart();peringatan();bandara();
 qSnap();renderQuake();quake();
 setInterval(()=>{if(S.live)load()},30*60e3);
