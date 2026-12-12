@@ -586,7 +586,7 @@ function drawG(){
       g+=`<text x="${X(k)}" y="${base-h-8}" text-anchor="middle" font-size="13" font-weight="${k===G.k?700:500}" fill="${k===G.k?'var(--ink)':'var(--mute)'}">${z.tp>0?z.tp+' mm':'0'}</text>`})}
   else{r.forEach((z,k)=>{const a=(DEG[z.wd]??0)+180,cy=base/2+12,sz=Math.min(30,10+(+z.ws||0)*0.9);
       g+=`<g transform="translate(${X(k)} ${cy}) rotate(${a})"><path d="M0 ${-sz/2}L${sz*.32} ${sz*.12}H${sz*.1}V${sz/2}H${-sz*.1}V${sz*.12}H${-sz*.32}Z" fill="${k===G.k?'var(--ink)':'var(--mute)'}"/></g>`;
-      g+=`<text x="${X(k)}" y="${cy+32}" text-anchor="middle" font-size="12.5" font-weight="${k===G.k?700:500}" fill="${k===G.k?'var(--ink)':'var(--mute)'}">${esc(z.ws)}${step>=78?' km/jam':''}</text>`})}
+      g+=`<text x="${X(k)}" y="${cy+32}" text-anchor="middle" font-size="12.5" font-weight="${k===G.k?700:500}" fill="${k===G.k?'var(--ink)':'var(--mute)'}">${esc(z.ws)} km/jam</text>`})}
   if(G.m!=='t')g+=`<rect x="${G.k*step+2}" y="4" width="${step-4}" height="${base-2}" rx="8" fill="var(--blue2)" opacity=".07"/>`;
   r.forEach((z,k)=>g+=`<text x="${X(k)}" y="${H-8}" text-anchor="middle" font-size="13" fill="${k===G.k?'var(--ink)':'var(--mute)'}" font-weight="${k===G.k?700:400}">${hh(z.h)}</text>`);
   sv.innerHTML=g;
@@ -706,11 +706,11 @@ function hiOf(id){const it=S.data[id];if(!it||!it.length)return null;const{i}=wi
 const HIM={map:null,lay:null};
 function renderHI(){
   const l=LOC.find(z=>z.id===S.sel),h=hiOf(S.sel);if(!h)return;const good=h.g<32,[lvl,,desc]=h.c;
-  const tips=good?[['walk','Nikmati aktivitas di luar ruangan'],['win','Jendela boleh dibuka']]:[['nowalk','Aktivitas di luar ruangan tidak disarankan'],['close','Tutup semua jendela'],['fan','Gunakan AC atau kipas angin'],['drop','Cukupi minum air'],['heart','Waspadai tanda gangguan akibat panas']];
+  const tips=good?[['walk','Enjoy outdoor activities'],['win',"It's okay to open windows"]]:[['nowalk','Outdoor activities is not recommended'],['close','Close all windows'],['fan','Use Air Conditioner or fans is recommended'],['drop','Stay Hydrated'],['heart','Monitor for signs of heat-related illness']];
   $('#hiCard').className='hicard'+(good?'':' hibad');
   $('#hiCard').innerHTML=`<h3>${HIS.leaf}Indeks Kenyamanan</h3><div class="hiloc">${esc(l.name)} · ${esc(dayLbl(h.x.d))}, ${hh(h.x.h)} WITA</div>
-   <div class="hibox ${good?'good':'bad'}">${good?HIS.smile:HIS.frown}<div class="q">Indeks Panas ${good?'Baik':'Buruk'}</div><div class="v num">${esc(lvl)} - ${h.g.toFixed(1)} °C</div></div>
-   ${good?'':'<div class="hirec">Rekomendasi Kesehatan</div>'}<div class="hitips">${tips.map(([k,t])=>`<div>${HIS[k]}<span>${esc(t)}</span></div>`).join('')}</div>
+   <div class="hibox ${good?'good':'bad'}">${good?HIS.smile:HIS.frown}<div class="q">${good?'Good':'Bad'} Heat Index Quality</div><div class="v num">${esc(lvl)} - ${h.g.toFixed(1)} °C</div></div>
+   ${good?'':'<div class="hirec">Health Recomendation</div>'}<div class="hitips">${tips.map(([k,t])=>`<div>${HIS[k]}<span>${esc(t)}</span></div>`).join('')}</div>
    <div class="hidesc">${esc(desc)}<br><small style="color:var(--mute)">Suhu ${h.x.t}°C · kelembapan ${h.x.hu}%</small></div>`;
   hiMap();
 }
