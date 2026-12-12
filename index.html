@@ -123,9 +123,12 @@ html{scroll-padding-top:96px}
   .nav .wrap{flex-direction:column;overflow:visible;gap:4px;padding:22px 16px!important;max-width:none}
   .nav .lbl{display:block;font-size:13px;font-weight:700;color:var(--mute);padding:0 12px 8px;border-bottom:1px solid var(--line);margin-bottom:8px}
   .nav a{padding:12px 14px;border-radius:10px;font-size:16px}
+  .nav .ncopy{display:flex!important;position:absolute;left:14px;right:6px;bottom:18px;gap:5px;align-items:center;padding:12px 0 0;border-top:1px solid var(--line);font-size:10.5px;line-height:1.4;color:var(--mute);letter-spacing:0;white-space:nowrap;overflow:hidden}
+  .nav .ncopy .cr{flex:none;display:inline-grid;place-items:center;width:17px;height:17px;border:1.4px solid currentColor;border-radius:50%;font-size:9.5px;font-weight:700;line-height:1}
 }
+.nav .ncopy{display:none}
 </style>
-<nav class="nav" aria-label="Bagian"><button type="button" class="navtab" id="navTab" aria-label="Buka menu bagian" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="wrap" style="padding-inline:max(5vw,16px)"><span class="lbl">Portal Cuaca Gorontalo</span><a href="#now">Prakiraan</a><a href="#ringkas">Ringkasan</a><a href="#kenyamanan">Indeks Kenyamanan</a><a href="#peringatan">Peringatan Dini</a><a href="#penerbangan">Penerbangan</a><a href="#gempa">Gempa Bumi</a></div></nav>
+<nav class="nav" aria-label="Bagian"><button type="button" class="navtab" id="navTab" aria-label="Buka menu bagian" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="wrap" style="padding-inline:max(5vw,16px)"><span class="lbl">Portal Cuaca Gorontalo</span><a href="#now">Prakiraan</a><a href="#ringkas">Ringkasan</a><a href="#kenyamanan">Indeks Kenyamanan</a><a href="#peringatan">Peringatan Dini</a><a href="#penerbangan">Penerbangan</a><a href="#gempa">Gempa Bumi</a></div><div class="ncopy" title="2026 - Stasiun Meteorologi Kelas I Djalaluddin Gorontalo"><span class="cr" aria-hidden="true">C</span><span>2026 Stamet Djalaluddin Gorontalo</span></div></nav>
 
 <style>
 .main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:stretch}
@@ -232,16 +235,21 @@ html{scroll-padding-top:96px}
 <style>
 .sum{background:light-dark(rgba(255,255,255,.35),rgba(10,20,32,.35));border-block:1px solid var(--line)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .lc{display:grid;grid-template-columns:56px 1fr;gap:4px 12px;text-align:left;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--surf);color:var(--ink);min-height:44px}
 .lc[aria-pressed=true]{border-color:var(--blue2);box-shadow:inset 0 0 0 1px var(--blue2)}
 .lc svg{width:56px;height:56px;grid-row:span 3}.lc .n{font-weight:700}.lc .s{font-size:13px;color:var(--mute)}
 .lc .r{font-size:14px}.badge{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;margin-top:4px;grid-column:2;justify-self:start}
 .b0{background:light-dark(#e7f5ec,#12301f);color:var(--green)}.b2{background:light-dark(#e6f0fc,#11263f);color:var(--rain)}
 .b3{background:light-dark(#fff1dc,#3a2a10);color:var(--warn)}.b4{background:light-dark(#fde7e5,#3d1513);color:var(--bad)}
+.pdays{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:2px;scrollbar-width:none}.pdays::-webkit-scrollbar{display:none}
+.pdays button{flex:0 0 auto;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;min-height:34px;cursor:pointer}
+.pdays button[aria-pressed=true]{background:var(--blue2);border-color:var(--blue2);color:#fff}
 </style>
 <section class="band sum" id="ringkas">
   <div class="wrap">
-    <div class="ph"><h2>Ringkasan 24 Jam Ke Depan</h2></div>
+    <div class="ph"><h2 id="gH">Ringkasan 24 Jam Ke Depan</h2></div>
+    <div class="pdays" id="pdays" role="group" aria-label="Pilih hari" hidden></div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
@@ -474,20 +482,18 @@ tr.near td,tr.near th{background:light-dark(#fff6e6,#2b2210)}
 {
 const APIS=['https://www.bmkg.go.id/publik/cuaca/','https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4='];
 const LOC=[
- {id:'75.04.04.2003',name:'Marisa',sub:'Marisa Selatan · Pohuwato',lat:0.4609,lon:121.9387},
- {id:'75.02.04.2001',name:'Tilamuta',sub:'Limbato · Boalemo',lat:0.5344,lon:122.3463},
- {id:'75.01.04.2004',name:'Stamet Djalaluddin',sub:'Tolotio, Tibawa · Kab. Gorontalo',lat:0.6432,lon:122.8458},
- {id:'75.05.02.2006',name:'Kwandang',sub:'Moluo · Gorontalo Utara',lat:0.8399,lon:122.9139},
- {id:'75.01.01.1001',name:'Limboto',sub:'Kayubulan · Kab. Gorontalo',lat:0.6035,lon:122.9844},
- {id:'75.71.01.1001',name:'Kota Gorontalo',sub:'Dembe I, Kota Barat',lat:0.5469,lon:123.0051},
- {id:'75.03.03.2011',name:'Suwawa',sub:'Tingkohubu · Bone Bolango',lat:0.5338,lon:123.1447}];
-const DEF='75.01.04.2004';
+ {id:'75.01.01.1001',name:'Kab. Gorontalo',sub:'Limboto',lat:0.6035,lon:122.9844},
+ {id:'75.02.04.2001',name:'Boalemo',sub:'Tilamuta',lat:0.5344,lon:122.3463},
+ {id:'75.03.03.2011',name:'Bone Bolango',sub:'Suwawa',lat:0.5338,lon:123.1447},
+ {id:'75.04.04.2003',name:'Pohuwato',sub:'Marisa',lat:0.4609,lon:121.9387},
+ {id:'75.05.02.2006',name:'Gorontalo Utara',sub:'Kwandang',lat:0.8399,lon:122.9139},
+ {id:'75.71.01.1001',name:'Kota Gorontalo',sub:'Kota Barat',lat:0.5469,lon:123.0051}];
+const DEF='75.01.01.1001';
 /* Snapshot API BMKG, analisis 2026-12-12 12 UTC: "BB-HH jam t hu tcc tp kode arah ws" (waktu WITA) */
 const SNAP_AT='2026-12-12T12:00:00';
 const SNAP={
 '75.04.04.2003':`12-12 22 28 87 82 0.1 2 W 9.7|12-13 01 27 92 58 0 1 NW 7.7|12-13 04 28 92 86 0 2 NW 7.2|12-13 07 29 85 41 0 1 E 1.1|12-13 10 32 69 90 0.1 3 SE 11.3|12-13 13 33 70 91 0.5 3 NE 8.9|12-13 16 31 75 84 0.9 2 NE 11.2|12-13 19 29 91 83 0.4 2 N 4.3|12-13 22 29 91 36 0 1 N 4.1|12-14 01 28 96 53 0 1 NW 5.9|12-14 04 28 94 84 0 2 NW 5.5|12-14 07 29 88 59 0 1 NW 2.3|12-14 10 32 70 72 0.1 2 SE 8.4|12-14 13 32 74 85 0.4 2 SE 6.8|12-14 16 31 81 89 0.6 2 NE 13.5|12-14 19 30 87 91 0.2 3 N 4.1|12-14 22 29 91 66 0 2 NW 7.1`,
 '75.02.04.2001':`12-12 23 27 90 60 0 1 N 5.8|12-13 02 26 89 67 0 2 NW 3.2|12-13 05 27 92 72 0 2 N 4.1|12-13 08 29 80 34 0 1 N 4.9|12-13 11 32 69 88 0.1 2 E 9.8|12-13 14 31 76 89 0.3 2 E 10.7|12-13 17 28 88 87 0.9 2 SE 5.4|12-13 20 28 92 71 0.2 2 NE 4.6|12-13 23 27 93 66 0 2 N 4.6|12-14 02 28 95 79 0 10 N 3.7|12-14 05 27 96 89 0 10 N 5.6|12-14 08 29 84 28 0 1 N 4.2|12-14 11 31 72 42 0.1 1 SE 8.4|12-14 14 30 79 71 0.5 2 SE 5.3|12-14 17 30 87 73 0.9 2 NE 4.6|12-14 20 28 93 85 0.1 2 N 7.4|12-14 23 27 94 68 0 2 N 7.2`,
-'75.01.04.2004':`12-12 23 26 90 20 0 1 NW 3.6|12-13 02 26 93 54 0 1 NW 2.5|12-13 05 27 95 84 0 2 NW 2.7|12-13 08 30 79 58 0 1 NW 5.7|12-13 11 33 67 92 0.2 3 NE 4.8|12-13 14 31 74 97 0.6 3 S 2.7|12-13 17 28 90 83 1.1 61 S 3.8|12-13 20 27 96 55 0.1 1 W 2.1|12-13 23 26 97 45 0 1 W 4.6|12-14 02 27 96 19 0 1 W 3.1|12-14 05 26 97 33 0 1 NW 1.3|12-14 08 29 85 28 0 1 NW 4.9|12-14 11 32 68 50 0.2 1 NW 4.3|12-14 14 31 80 85 0.9 2 N 5.2|12-14 17 28 91 86 2.2 61 NW 11.7|12-14 20 27 95 55 0 1 NW 5.3|12-14 23 26 97 41 0 1 W 5.1`,
 '75.05.02.2006':`12-12 22 28 81 17 0 1 N 6.3|12-13 01 27 83 87 0 2 N 5.5|12-13 04 28 85 67 0 2 N 3.7|12-13 07 29 81 77 0 2 N 11.7|12-13 10 32 68 50 0.1 1 N 14.4|12-13 13 32 70 94 0.2 3 N 15.1|12-13 16 30 75 64 0.2 2 N 7.9|12-13 19 28 86 79 0.1 2 N 3.9|12-13 22 28 85 43 0 1 NW 4.1|12-14 01 28 87 46 0 1 N 2.3|12-14 04 28 88 28 0 1 NE 1|12-14 07 29 85 17 0 1 NW 5.3|12-14 10 31 73 42 0.4 1 NW 11.6|12-14 13 31 76 87 0.8 2 N 12.3|12-14 16 29 87 97 0.7 3 N 11.4|12-14 19 28 91 90 0.1 2 N 7.5|12-14 22 28 91 51 0 1 NW 4.7`,
 '75.01.01.1001':`12-12 22 27 94 33 0 1 NW 2|12-13 01 26 97 58 0 1 N 1.1|12-13 04 27 96 72 0 2 NW 1.7|12-13 07 28 92 90 0 2 W 1.9|12-13 10 32 70 49 0.2 1 SE 5.8|12-13 13 32 70 98 0.5 3 S 8.9|12-13 16 29 86 94 1.2 61 SW 3.3|12-13 19 28 95 86 0.1 2 NW 1.9|12-13 22 27 97 59 0 1 NW 2.4|12-14 01 27 98 20 0 1 NW 1.8|12-14 04 27 97 89 0 2 N 1.6|12-14 07 28 92 2 0 0 W 3.5|12-14 10 32 67 46 0.1 1 S 2.6|12-14 13 32 73 87 1.4 61 E 5.1|12-14 16 31 82 60 1.2 61 NW 5.6|12-14 19 28 93 72 0.1 2 NW 3|12-14 22 27 97 71 0 2 W 3.1`,
 '75.71.01.1001':`12-12 22 28 91 37 0 1 NW 4.3|12-13 01 27 95 53 0 1 NW 3.1|12-13 04 28 95 70 0 2 NW 4.5|12-13 07 28 93 87 0 2 NW 4.7|12-13 10 32 72 42 0.1 1 SE 5.7|12-13 13 32 71 94 0.4 3 SE 7.7|12-13 16 29 83 96 0.5 3 NW 4.8|12-13 19 28 92 83 0 2 NW 4.6|12-13 22 28 93 59 0 1 NW 5.3|12-14 01 28 96 26 0 1 NW 3.3|12-14 04 28 95 90 0 3 N 4.1|12-14 07 28 90 3 0 0 NW 4.9|12-14 10 32 69 44 0 1 S 5.8|12-14 13 31 77 79 1.9 61 NE 4.9|12-14 16 31 84 53 0.5 1 NW 5.3|12-14 19 29 92 72 0.1 2 NW 6.6|12-14 22 28 95 60 0 2 NW 7.8`,
@@ -531,8 +537,30 @@ function parseSnap(id){return SNAP[id].split('|').map(l=>{const[md,h,t,hu,tcc,tp
 function parseLive(j){const c=(j.data&&j.data[0]&&j.data[0].cuaca||[]).flat();return{at:c[0]&&c[0].analysis_date,items:c.map(x=>{const[d,tm]=String(x.local_datetime).split(' ');return{ts:Date.parse(String(x.utc_datetime).replace(' ','T')+'Z'),d,h:+tm.slice(0,2),t:+x.t,hu:+x.hu,tcc:+x.tcc,tp:+x.tp||0,desc:String(x.weather_desc||''),img:/^https:\/\/api-apps\.bmkg\.go\.id\//.test(x.image||'')?String(x.image):'',wd:String(x.wd||''),ws:+x.ws}}).filter(x=>!isNaN(x.ts)).sort((a,b)=>a.ts-b.ts)}}
 async function get1(u){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),9000);try{const r=await fetch(u,{signal:ac.signal,cache:'no-store'});if(!r.ok)throw new Error(r.status);const v=parseLive(await r.json());if(!v.items.length)throw new Error('kosong');return v}finally{clearTimeout(tm)}}
 async function get(id){let e;for(const b of APIS){try{return await get1(b+id)}catch(x){e=x}}throw e}
+/* prakiraan harian kab/kota: sama dengan www.bmkg.go.id/cuaca/prakiraan-cuaca/75 */
+const PROV_URL='https://www.bmkg.go.id/cuaca/prakiraan-cuaca/75';
+const PROV_SNAP=`75.01=12-13 Berawan 25 32 70 98|12-14 Hujan_Ringan 26 32 68 99|12-15 Hujan_Ringan 26 30 80 99|12-16 Hujan_Ringan 26 30 84 99|12-17 Berawan 26 30 87 99|12-18 Cerah_Berawan 26 30 78 99|12-19 Berawan 26 29 87 97|12-20 Cerah_Berawan 25 30 76 99|12-21 Berawan 25 28 85 98
+75.02=12-13 Udara_Kabur 24 32 70 99|12-14 Hujan_Ringan 25 31 66 99|12-15 Hujan_Ringan 24 31 73 99|12-16 Udara_Kabur 25 29 89 99|12-17 Berawan 25 29 90 99|12-18 Berawan 25 29 87 99|12-19 Berawan 24 28 87 99|12-20 Cerah_Berawan 24 30 79 99|12-21 Berawan 24 28 85 98
+75.03=12-13 Hujan_Ringan 22 32 53 99|12-14 Hujan_Sedang 22 31 57 99|12-15 Hujan_Ringan 22 30 68 99|12-16 Hujan_Ringan 23 27 90 99|12-17 Hujan_Ringan 23 27 95 99|12-18 Udara_Kabur 23 28 84 99|12-19 Udara_Kabur 23 28 88 99|12-20 Udara_Kabur 22 28 75 99|12-21 Udara_Kabur 22 27 79 99
+75.04=12-13 Hujan_Ringan 24 32 67 99|12-14 Hujan_Ringan 25 31 67 99|12-15 Udara_Kabur 24 30 77 99|12-16 Hujan_Ringan 25 28 89 99|12-17 Berawan 25 27 95 99|12-18 Berawan 25 28 87 99|12-19 Hujan_Ringan 25 27 91 99|12-20 Berawan 24 28 89 99|12-21 Berawan 25 27 90 98
+75.05=12-13 Berawan 26 30 74 95|12-14 Hujan_Ringan 26 30 76 96|12-15 Hujan_Ringan 26 28 86 96|12-16 Berawan 26 29 88 95|12-17 Berawan 27 29 86 97|12-18 Berawan 26 29 83 96|12-19 Berawan 26 28 86 95|12-20 Cerah 25 29 81 96|12-21 Berawan 26 27 90 96
+75.71=12-13 Cerah 26 32 70 96|12-14 Hujan_Ringan 28 32 67 95|12-15 Hujan_Ringan 27 32 71 96|12-16 Hujan_Ringan 27 30 88 96|12-17 Hujan_Ringan 28 30 87 96|12-18 Berawan 27 30 84 96|12-19 Berawan 27 29 85 95|12-20 Berawan 26 32 70 97|12-21 Berawan 27 30 80 91`;
+function unflat(a){const h=new Array(a.length);const H=i=>{if(i===-1)return undefined;if(i<0)return null;if(i in h)return h[i];const v=a[i];if(v===null||typeof v!=='object')return h[i]=v;
+  if(Array.isArray(v)){if(typeof v[0]==='string'){const t=v[0];if(t==='Date')return h[i]=v[1];if(/^(Set|Map|RegExp|BigInt|null)$/.test(t))return h[i]=null;return h[i]=H(v[1])}const o=[];h[i]=o;v.forEach(k=>o.push(H(k)));return o}
+  const o={};h[i]=o;for(const k in v)o[k]=H(v[k]);return o};return H(0)}
+function provParse(html){const m=html.match(/<script[^>]*id="__NUXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);if(!m)throw new Error('payload');const root=unflat(JSON.parse(m[1]));let f=null;
+  (function walk(o,d){if(f||!o||typeof o!=='object'||d>9)return;if(Array.isArray(o)&&o.length&&o[0]&&o[0].lokasi&&o[0].lokasi.adm2&&Array.isArray(o[0].cuaca)){f=o;return}for(const k in o)walk(o[k],d+1)})(root,0);
+  if(!f)throw new Error('data');const out={};f.forEach(r=>{out[String(r.lokasi.adm2)]=(r.cuaca||[]).map(c=>({d:String(c.local_datetime||'').slice(0,10),desc:String(c.weather_desc||''),tn:+c.tmin,tx:+c.tmax,hn:+c.humin,hx:+c.humax})).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.d))});
+  if(!Object.keys(out).length)throw new Error('kosong');return out}
+function provSnap(){const o={};PROV_SNAP.split('\n').forEach(l=>{const[k,v]=l.split('=');if(v)o[k]=v.split('|').map(z=>{const[md,ds,tn,tx,hn,hx]=z.split(' ');return{d:'2026-'+md,desc:ds.replace(/_/g,' '),tn:+tn,tx:+tx,hn:+hn,hx:+hx}})});return o}
+async function provLoad(){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
+  try{const r=await fetch(PROV_URL,{signal:ac.signal,cache:'no-store'});if(!r.ok)throw new Error(r.status);S.prov=provParse(await r.text());S.provLive=true}
+  catch(e){if(!S.provLive)S.prov=provSnap()}finally{clearTimeout(tm)}}
+const todayW=()=>fmtW(new Date(),{year:'numeric',month:'2-digit',day:'2-digit'}).split('/').reverse().join('-');
+function provOf(id){const p=S.prov&&S.prov[String(id).slice(0,5)];if(!p)return[];const t=todayW();return p.filter(x=>x.d>=t)}
+const provDay=(id,d)=>provOf(id).find(x=>x.d===d);
 async function load(){
-  const res=await Promise.allSettled(LOC.map(l=>get(l.id)));let live=0,at=null;
+  const[res]=await Promise.all([Promise.allSettled(LOC.map(l=>get(l.id))),provLoad()]);let live=0,at=null;
   res.forEach((r,i)=>{const id=LOC[i].id;if(r.status==='fulfilled'&&r.value.items.length){S.data[id]=r.value.items;live++;at=at||r.value.at}else S.data[id]=parseSnap(id)});
   S.live=live;S.at=live?at:SNAP_AT;S.got=new Date();render();
 }
@@ -593,36 +621,48 @@ function drawG(){
   sv.innerHTML=g;
   sv.onclick=sv.onpointermove=e=>{if(e.type==='pointermove'&&e.pointerType!=='mouse')return;const b=sv.getBoundingClientRect(),k=Math.max(0,Math.min(n-1,Math.floor((e.clientX-b.left)/step)));if(k!==G.k){G.k=k;drawG()}};
   $('#gwDays').innerHTML=days.map((o,i)=>{if(i===0){const td=o.r.filter(z=>z.d===o.d);if(td.length)o={d:o.d,r:td}}const w=o.r.reduce((a,z)=>{const v=sev(cat(z.desc));return(!a||v>a.v||(v===a.v&&z.tp>a.z.tp))?{v,z}:a},null);const rep=w.v>=2?w.z:o.r.reduce((a,z)=>Math.abs(z.h-13)<Math.abs(a.h-13)?z:a,o.r[0]);
-    const tx=Math.max(...o.r.map(z=>z.t)),tn=Math.min(...o.r.map(z=>z.t));
-    return`<button type="button" data-i="${i}" aria-pressed="${i===G.day}" title="${esc(dayLbl(o.d))}"><span class="dn">${esc(nmDay(o.d))}</span>${icon(cat(rep.desc),i===0&&night(rep.h))}<span class="tt num">${tx}°<span>${tn}°</span></span></button>`}).join('');
+    const P=provDay(S.sel,o.d);const tx=P?P.tx:Math.max(...o.r.map(z=>z.t)),tn=P?P.tn:Math.min(...o.r.map(z=>z.t));
+    return`<button type="button" data-i="${i}" aria-pressed="${i===G.day}" title="${esc(dayLbl(o.d))}${P?', '+esc(P.desc):''}"><span class="dn">${esc(nmDay(o.d))}</span>${P?icon(cat(P.desc),false):icon(cat(rep.desc),i===0&&night(rep.h))}<span class="tt num">${tx}°<span>${tn}°</span></span></button>`}).join('');
 }
 $('#gwTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G.m=b.dataset.m;drawG()});
 $('#gwDays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G.day=+b.dataset.i;G.k=0;drawG()});
 function renderDays(){
   const it=S.data[S.sel];if(!it)return;const{i:cur}=win(it);const curD=it[cur]&&it[cur].d;
-  const today=fmtW(new Date(),{year:'numeric',month:'2-digit',day:'2-digit'}).split('/').reverse().join('-');
-  let ds=[...new Set(it.map(x=>x.d))].filter(d=>!curD||d>=curD);
-  if(ds.length>3&&it.filter(x=>x.d===ds[0]&&x.d===curD&&it.indexOf(x)>=cur).length<4)ds=ds.slice(1);ds=ds.slice(0,3);
+  const today=todayW();const PV=provOf(S.sel);
+  let ds;
+  if(PV.length)ds=PV.slice(0,3).map(x=>x.d);
+  else{ds=[...new Set(it.map(x=>x.d))].filter(d=>!curD||d>=curD);if(ds.length>3&&it.filter(x=>x.d===ds[0]&&x.d===curD&&it.indexOf(x)>=cur).length<4)ds=ds.slice(1);ds=ds.slice(0,3)}
   const besok=(()=>{const[y,m,dd]=today.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd+1)).toISOString().slice(0,10)})();
   const PER=[['Pagi',8],['Siang',13],['Sore',17],['Malam',21]];
-  $('#days').innerHTML=ds.map((d,k)=>{const r=it.filter(x=>x.d===d);
-    const w=r.reduce((a,x)=>{const v=sev(cat(x.desc));return(!a||v>a.v||(v===a.v&&x.tp>a.x.tp))?{v,x}:a},null);
-    const rep=w.v>=2?w.x:r.reduce((a,x)=>Math.abs(x.h-13)<Math.abs(a.h-13)?x:a,r[0]);
-    const tn=Math.min(...r.map(x=>x.t)),tx=Math.max(...r.map(x=>x.t)),hn=Math.min(...r.map(x=>x.hu)),hx=Math.max(...r.map(x=>x.hu)),tp=r.reduce((s,x)=>s+x.tp,0);
-    const wm=r.reduce((a,x)=>(+x.ws>+a.ws?x:a),r[0]);
+  $('#days').innerHTML=ds.map(d=>{const r=it.filter(x=>x.d===d),P=PV.find(x=>x.d===d);
     const [hari,tgl,bln]=dayLbl(d).split(' ');const nm=d===today?'Hari ini':d===besok?'Besok':hari;
     const cell=(lb,x)=>`<div title="${esc(x.desc)}, ${hh(x.h)} WITA">${lb}${icon(cat(x.desc),night(x.h))}<b class="num">${x.t}°</b></div>`;
-    const pp=d===curD?it.slice(cur).filter(x=>x.d===d).slice(0,4).map(x=>cell(hh(x.h),x)).join(''):PER.map(([lb,h])=>{const c=r.filter(x=>Math.abs(x.h-h)<=1.5);return c.length?cell(lb,c[0]):''}).join('');
-    return`<div class="day${d===curD?' cur':''}"><div class="dn">${esc(nm)}</div><div class="dt">${esc(nm!==hari?hari+', ':'')}${tgl} ${esc(bln)}</div>${icon(cat(rep.desc),d===curD&&night(rep.h),'ic')}<div class="t num">${tx}°<small> / ${tn}°</small></div><div class="d">${esc(rep.desc)}</div><div class="m"><span>${arrow(wm.wd)} <b>${esc(wm.ws)}</b> km/jam</span><span>RH <b>${hn}–${hx}%</b></span></div><div class="m"><span>${tp>0?'Hujan <b>'+tp.toFixed(1)+' mm</b>':'Tanpa hujan'}</span></div><div class="pp">${pp}</div></div>`}).join('');
+    const pp=!r.length?'':d===curD?it.slice(cur).filter(x=>x.d===d).slice(0,4).map(x=>cell(hh(x.h),x)).join(''):PER.map(([lb,h])=>{const c=r.filter(x=>Math.abs(x.h-h)<=1.5);return c.length?cell(lb,c[0]):''}).join('');
+    const wm=r.length?r.reduce((a,x)=>(+x.ws>+a.ws?x:a),r[0]):null;
+    let ic,tx,tn,hn,hx,desc,rain='';
+    if(P){ic=icon(cat(P.desc),false,'ic');tx=P.tx;tn=P.tn;hn=P.hn;hx=P.hx;desc=P.desc}
+    else{const w=r.reduce((a,x)=>{const v=sev(cat(x.desc));return(!a||v>a.v||(v===a.v&&x.tp>a.x.tp))?{v,x}:a},null);const rp=w.v>=2?w.x:r.reduce((a,x)=>Math.abs(x.h-13)<Math.abs(a.h-13)?x:a,r[0]);
+      ic=icon(cat(rp.desc),d===curD&&night(rp.h),'ic');tn=Math.min(...r.map(x=>x.t));tx=Math.max(...r.map(x=>x.t));hn=Math.min(...r.map(x=>x.hu));hx=Math.max(...r.map(x=>x.hu));desc=rp.desc;
+      const tp=r.reduce((s,x)=>s+x.tp,0);rain=`<div class="m"><span>${tp>0?'Hujan <b>'+tp.toFixed(1)+' mm</b>':'Tanpa hujan'}</span></div>`}
+    return`<div class="day${d===curD?' cur':''}"><div class="dn">${esc(nm)}</div><div class="dt">${esc(nm!==hari?hari+', ':'')}${tgl} ${esc(bln)}</div>${ic}<div class="t num">${tx}°<small> / ${tn}°</small></div><div class="d">${esc(desc)}</div><div class="m">${wm?`<span>${arrow(wm.wd)} <b>${esc(wm.ws)}</b> km/jam</span>`:''}<span>RH <b>${hn}–${hx}%</b></span></div>${rain}${pp?`<div class="pp">${pp}</div>`:''}</div>`}).join('');
   $('#cSub').textContent=LOC.find(l=>l.id===S.sel).name;
 }
+S.pday=0;
 function renderGrid(){
+  const pv=LOC.map(l=>provOf(l.id)),ok=pv.every(p=>p.length);const bar=$('#pdays');
+  if(ok){const days=pv[0].map(x=>x.d);if(S.pday>=days.length)S.pday=0;const d=days[S.pday];
+    $('#gH').textContent='Ringkasan Harian Kabupaten/Kota';bar.hidden=false;
+    bar.innerHTML=days.map((x,i)=>{const[hr,tg,bl]=dayLbl(x).split(' ');return`<button type="button" data-i="${i}" aria-pressed="${i===S.pday}">${esc(hr)}, ${tg} ${esc(bl)}</button>`}).join('');
+    $('#grid').innerHTML=LOC.map((l,k)=>{const P=pv[k].find(x=>x.d===d)||pv[k][S.pday];const v=Math.min(4,sev(cat(P.desc)));
+      return`<button type="button" class="lc" data-id="${esc(l.id)}" aria-pressed="${l.id===S.sel}">${icon(cat(P.desc),false)}<span class="n">${esc(l.name)}</span><span class="r num"><span>${P.tn}–${P.tx} °C</span> · <span>${P.hn}–${P.hx}%</span></span><span class="badge b${v}">${esc(P.desc)}</span></button>`}).join('');return}
+  $('#gH').textContent='Ringkasan 24 Jam Ke Depan';bar.hidden=true;
   $('#grid').innerHTML=LOC.map(l=>{const{rows}=next24(S.data[l.id]);const w=rows.reduce((a,x)=>{const v=sev(cat(x.desc));return(!a||v>a.v||(v===a.v&&x.tp>a.x.tp))?{v,x}:a},null);
     const tn=Math.min(...rows.map(x=>x.t)),tx=Math.max(...rows.map(x=>x.t)),tp=rows.reduce((s,x)=>s+x.tp,0);
     const lab=w.v>=4?'Hujan lebat/petir':w.v===3?'Hujan sedang':w.v===2?'Hujan ringan':'Tanpa hujan';
     const ic=w.v>=2?icon(cat(w.x.desc),night(w.x.h)):icon(cat(rows[0].desc),night(rows[0].h));
     return`<button type="button" class="lc" data-id="${esc(l.id)}" aria-pressed="${l.id===S.sel}">${ic}<span class="n">${esc(l.name)}</span><span class="r num"><span>${tn}–${tx}°C</span> · <span>Σ ${tp.toFixed(1)} mm</span></span><span class="badge b${Math.min(4,w.v)}">${lab}${w.v>=2?' · '+esc(dayLbl(w.x.d).split(' ')[0])+' '+hh(w.x.h):''}</span></button>`}).join('');
 }
+$('#pdays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.pday=+b.dataset.i;renderGrid()});
 const PD={u:'https://api-apps.bmkg.go.id/api/warningcuaca',im:[],sl:0,t:null,k:'',w:null};
 const pdKey=w=>[w.ID_Kode,w.date_update||w.Date_sent||'',w.expired,w.description||''].join('|');
 const pdHash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return(h>>>0).toString(36)};
