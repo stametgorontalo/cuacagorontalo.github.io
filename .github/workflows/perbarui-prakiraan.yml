@@ -1,0 +1,51 @@
+# Simpan di repo GitHub Pages sebagai: .github/workflows/perbarui-prakiraan.yml
+# Tiap jam mengambil prakiraan harian kabupaten/kota dari www.bmkg.go.id/cuaca/prakiraan-cuaca/75
+# dan menyimpannya sebagai prakiraan-75.json di samping index.html, supaya dashboard bisa membacanya
+# (halaman BMKG itu tidak bisa dibaca langsung dari situs lain karena CORS).
+name: Perbarui prakiraan harian
+
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ambil prakiraan kabupaten/kota
+        run: |
+          set -e
+          curl -fsSL --retry 3 --retry-delay 5 \
+            -A "Mozilla/5.0 (Dashboard Stamet Djalaluddin Gorontalo)" \
+            "https://www.bmkg.go.id/cuaca/prakiraan-cuaca/75" -o /tmp/p75.html
+          node - <<'JS'
+          const fs = require('fs');
+          const html = fs.readFileSync('/tmp/p75.html', 'utf8');
+          function unflat(a){const h=new Array(a.length);const H=i=>{if(i===-1)return undefined;if(i<0)return null;if(i in h)return h[i];const v=a[i];if(v===null||typeof v!=='object')return h[i]=v;
+            if(Array.isArray(v)){if(typeof v[0]==='string'){const t=v[0];if(t==='Date')return h[i]=v[1];if(/^(Set|Map|RegExp|BigInt|null)$/.test(t))return h[i]=null;return h[i]=H(v[1])}const o=[];h[i]=o;v.forEach(k=>o.push(H(k)));return o}
+            const o={};h[i]=o;for(const k in v)o[k]=H(v[k]);return o};return H(0)}
+          const m = html.match(/<script[^>]*id="__NUXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+          if (!m) throw new Error('__NUXT_DATA__ tidak ditemukan');
+          const root = unflat(JSON.parse(m[1])); let f = null;
+          (function walk(o,d){if(f||!o||typeof o!=='object'||d>9)return;if(Array.isArray(o)&&o.length&&o[0]&&o[0].lokasi&&o[0].lokasi.adm2&&Array.isArray(o[0].cuaca)){f=o;return}for(const k in o)walk(o[k],d+1)})(root,0);
+          if (!f) throw new Error('data prakiraan tidak ditemukan');
+          const data = {}; let an = '';
+          f.forEach(r => { data[String(r.lokasi.adm2)] = (r.cuaca||[]).map(c => { an = an || String(c.analysis_local_datetime||''); return {d:String(c.local_datetime||'').slice(0,10),desc:String(c.weather_desc||''),tn:+c.tmin,tx:+c.tmax,hn:+c.humin,hx:+c.humax}; }).filter(x => /^\d{4}-\d\d-\d\d$/.test(x.d)); });
+          const ids = ['75.01','75.02','75.03','75.04','75.05','75.71'];
+          if (!ids.every(k => data[k] && data[k].length)) throw new Error('data kab/kota tidak lengkap');
+          fs.writeFileSync('prakiraan-75.json', JSON.stringify({ analisis: an, data }) + '\n');
+          console.log('ok', an, Object.keys(data).join(' '));
+          JS
+
+      - name: Simpan bila berubah
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prakiraan-75.json
+          git diff --cached --quiet || (git commit -m "Perbarui prakiraan harian" && git push)
