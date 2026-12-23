@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.stametgorontalo.twa",
+        "sha256_cert_fingerprints": ["55:52:CA:5A:A1:D8:FA:D6:43:BA:9C:EE:0F:22:3E:9E:5F:9D:4A:20:F5:61:0E:3F:3C:D8:D2:7C:45:D4:84:7E"]
+      }
+    }]
