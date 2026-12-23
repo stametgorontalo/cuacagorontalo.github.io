@@ -1,12 +1,13 @@
 # Simpan di repo GitHub Pages sebagai: .github/workflows/perbarui-prakiraan.yml
 # Tiap jam mengambil prakiraan harian kabupaten/kota dari www.bmkg.go.id/cuaca/prakiraan-cuaca/75
-# dan menyimpannya sebagai prakiraan-75.json di samping index.html, supaya dashboard bisa membacanya
+# dan menyimpannya sebagai prakiraan-75.json di samping index.html, supaya dashboard bisa membacanya.
+# Juga menyimpan prakiraan per 3 jam (cuaca-3jam.json) sebagai cadangan realtime bila BMKG menolak permintaan dari HP pengunjung
 # (halaman BMKG itu tidak bisa dibaca langsung dari situs lain karena CORS).
 name: Perbarui prakiraan harian
 
 on:
   schedule:
-    - cron: '7 * * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -43,9 +44,37 @@ jobs:
           console.log('ok', an, Object.keys(data).join(' '));
           JS
 
+      - name: Ambil prakiraan per 3 jam (cadangan realtime)
+        continue-on-error: true
+        run: |
+          set -e
+          mkdir -p /tmp/c3
+          for id in 75.01.01.1001 75.02.04.2001 75.03.03.2011 75.04.04.2003 75.05.02.2006 75.71.01.1001; do
+            curl -fsSL --retry 3 --retry-delay 10 \
+              -A "Mozilla/5.0 (Dashboard Stamet Djalaluddin Gorontalo)" \
+              "https://www.bmkg.go.id/publik/cuaca/$id" -o "/tmp/c3/$id.json"
+            sleep 2
+          done
+          node - <<'JS'
+          const fs = require('fs');
+          const K = ['datetime','utc_datetime','local_datetime','analysis_date','t','hu','tcc','tp','weather','weather_desc','wd','ws','image'];
+          const out = {};
+          for (const f of fs.readdirSync('/tmp/c3')) {
+            const id = f.replace(/\.json$/, '');
+            const j = JSON.parse(fs.readFileSync('/tmp/c3/' + f, 'utf8'));
+            const c = (j.data && j.data[0] && j.data[0].cuaca) || [];
+            if (!c.flat().length) throw new Error('kosong: ' + id);
+            out[id] = { data: [{ cuaca: c.map(d => d.map(x => { const o = {}; K.forEach(k => { if (x[k] !== undefined) o[k] = x[k]; }); return o; })) }] };
+          }
+          if (Object.keys(out).length !== 6) throw new Error('tidak lengkap');
+          fs.writeFileSync('cuaca-3jam.json', JSON.stringify(out) + '\n');
+          console.log('ok', Object.keys(out).join(' '));
+          JS
+
       - name: Simpan bila berubah
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add prakiraan-75.json
+          if [ -f cuaca-3jam.json ]; then git add cuaca-3jam.json; fi
           git diff --cached --quiet || (git commit -m "Perbarui prakiraan harian" && git push)
