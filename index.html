@@ -1301,5 +1301,20 @@ if(t.closest&&t.closest('#navTab')){if(o){e.preventDefault();e.stopImmediateProp
 if(o&&!(t.closest&&t.closest('.nav')))nv.classList.remove('open')},true);
 document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.keyCode===27)&&nv.classList.contains('open')){nv.classList.remove('open');tab.focus()}});
 if(mini){var f=function(){R.classList.toggle('minion',mini.classList.contains('show'))};f();if(window.MutationObserver)new MutationObserver(f).observe(mini,{attributes:true,attributeFilter:['class']})}})();</script>
+<style>/* tombol Perbarui dihapus; Jeda putar & Geser otomatis pindah ke menu samping (layar lebar) */
+#ref{display:none!important}
+@media(min-width:1000px){#mTour{display:none!important}}
+.nav .nctl{display:none}
+@media(min-width:1000px){
+.nav .nctl{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding:10px 12px 0;border-top:1px solid var(--line)}
+.nav .nctl .ref{height:30px;min-height:0;width:100%;padding:0 10px;border-radius:8px;border:1px solid rgba(10,60,140,.18);background:rgba(255,255,255,.7);color:#0a3d91;font-size:12px;font-weight:700;text-align:left;cursor:pointer;-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav .nctl .ref:hover{background:#fff}
+.nav .nctl .ref[aria-pressed="true"]{background:rgba(0,48,168,.1)}
+}
+</style>
+<script>(function(){var nv=document.querySelector('.nav .wrap'),tl=document.querySelector('.tl'),a=document.getElementById('auto'),t=document.getElementById('tour'),rf=document.getElementById('ref');if(!nv||!tl||!a||!t)return;
+var box=document.createElement('div');box.className='nctl';nv.appendChild(box);
+function place(){var w=window.innerWidth>=1000;var dest=w?box:tl;if(a.parentNode!==dest){dest.insertBefore(a,w?null:rf);dest.insertBefore(t,w?null:rf)}}
+place();window.addEventListener('resize',place)})();</script>
 </body>
 </html>
