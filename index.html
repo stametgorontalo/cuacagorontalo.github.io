@@ -587,6 +587,7 @@ td{text-align:center;min-width:86px}td svg{width:34px;height:34px;display:block;
 td .w{font-size:12px;line-height:1.25}td .tt{font-weight:700}td .h{font-size:12px;color:#566577;color:var(--mute)}
 .note{font-size:13px;color:#566577;color:var(--mute);margin-top:10px}
 </style>
+<section class="band sec2 rdsec" id="radarSec" hidden><div class="wrap" id="radarSlot"></div></section>
 <section class="band sec2 duo">
   <style>
   .widis{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid #dfe6ee;border:1px solid var(--line);background:#24408f;margin-top:14px;box-shadow:0 8px 24px rgba(10,76,143,.12)}
@@ -1330,5 +1331,12 @@ place();window.addEventListener('resize',place)})();</script>
 .rdbox iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
 @media(max-width:600px){.rdfr{border-radius:16px;padding:6px}.rdbox{border-radius:12px;padding-top:110%}}
 </style>
+<style>/* Radar Cuaca: halaman (bagian) sendiri di desktop; di HP tetap di tab Bandara */
+.rdsec .rdw{margin-bottom:0}
+.rdsec .rdbox{padding-top:0;height:420px;height:clamp(420px,46vw,680px)}
+</style>
+<script>(function(){var r=document.getElementById('radar'),sec=document.getElementById('radarSec'),slot=document.getElementById('radarSlot'),pb=document.getElementById('penerbangan'),H=document.documentElement;if(!r||!sec||!slot||!pb)return;
+function place(){var app=H.classList.contains('app');if(app){if(r.parentNode!==pb)pb.insertBefore(r,pb.firstChild);sec.hidden=true}else{if(r.parentNode!==slot)slot.appendChild(r);sec.hidden=false}}
+place();window.addEventListener('resize',place);if(window.MutationObserver)new MutationObserver(place).observe(H,{attributes:true,attributeFilter:['class']})})();</script>
 </body>
 </html>
