@@ -392,7 +392,7 @@ html{scroll-padding-top:96px}
 }
 .nav .ncopy{display:none}
 </style>
-<nav class="nav" aria-label="Bagian"><button type="button" class="navtab" id="navTab" aria-label="Buka menu bagian" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="wrap" style="padding-inline:max(5vw,16px)"><span class="lbl">Portal Cuaca Gorontalo</span><a href="#now">Prakiraan</a><a href="#ringkas">Ringkasan</a><a href="#peringatan">Peringatan Dini</a><a href="#penerbangan">Penerbangan</a><a href="#pelabuhan">Pelabuhan</a><a href="#gempa">Gempa Bumi</a><a href="#media">Media Sosial</a></div><div class="ncopy" title="2026 - Stasiun Meteorologi Kelas I Djalaluddin Gorontalo"><span class="cr" aria-hidden="true">C</span><span>2026 Stamet Djalaluddin Gorontalo</span></div></nav>
+<nav class="nav" aria-label="Bagian"><button type="button" class="navtab" id="navTab" aria-label="Buka menu bagian" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="wrap" style="padding-inline:max(5vw,16px)"><span class="lbl">Portal Cuaca Gorontalo</span><a href="#now">Prakiraan</a><a href="#ringkas">Ringkasan</a><a href="#peringatan">Peringatan Dini</a><a href="#radar">Radar Cuaca</a><a href="#penerbangan">Penerbangan</a><a href="#pelabuhan">Pelabuhan</a><a href="#gempa">Gempa Bumi</a><a href="#media">Media Sosial</a></div><div class="ncopy" title="2026 - Stasiun Meteorologi Kelas I Djalaluddin Gorontalo"><span class="cr" aria-hidden="true">C</span><span>2026 Stamet Djalaluddin Gorontalo</span></div></nav>
 
 <style>
 .main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-gap:20px;gap:20px;-webkit-align-items:stretch;align-items:stretch}.no-grid .main{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}.no-grid .main>*:nth-child(n){-webkit-flex:none;flex:none;margin:20px 20px 0 0}.no-grid .main>*:nth-child(-n+2){margin-top:0}.no-grid .main>*:nth-child(2n){margin-right:0}.no-grid .main>*:nth-child(2n+1){width:340px;max-width:100%}.no-grid .main>*:nth-child(2n+2){width:calc((100% - 360px) * 1 - 1px)}
@@ -679,6 +679,10 @@ td .w{font-size:12px;line-height:1.25}td .tt{font-weight:700}td .h{font-size:12p
       </div>
     </div>
     <div id="penerbangan">
+      <div id="radar" class="rdw">
+        <div class="ph"><h2>Radar Cuaca</h2></div>
+        <div class="rdfr"><div class="rdbox"><iframe src="https://wofi-gorontalo.tail0de07f.ts.net/radar/" title="Radar cuaca Gorontalo (WOFI Stasiun Meteorologi Djalaluddin)" loading="lazy" referrerpolicy="no-referrer"></iframe></div></div>
+      </div>
       <div class="ph"><h2>Cuaca Bandara</h2></div>
       <div class="widis"><iframe data-src="https://widis.bmkg.go.id/g/gorontalo-bandara" title="Display cuaca Bandara Djalaluddin Gorontalo (BMKG)" referrerpolicy="no-referrer"></iframe></div>
       <div class="mh cb" id="cbBox">
@@ -1319,5 +1323,12 @@ if(mini){var f=function(){R.classList.toggle('minion',mini.classList.contains('s
 var box=document.createElement('div');box.className='nctl';nv.appendChild(box);
 function place(){var w=window.innerWidth>=1000;var dest=w?box:tl;if(a.parentNode!==dest){dest.insertBefore(a,w?null:rf);dest.insertBefore(t,w?null:rf)}}
 place();window.addEventListener('resize',place)})();</script>
+<style>/* Radar Cuaca (WOFI) sebelum Cuaca Bandara */
+.rdw{margin-bottom:26px}
+.rdfr{position:relative;margin-top:14px;padding:10px;border-radius:24px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 28px rgba(10,60,140,.16),inset 0 1px 0 rgba(255,255,255,.6)}
+.rdbox{position:relative;width:100%;height:0;padding-top:62.5%;border-radius:16px;overflow:hidden;background:#24408f;box-shadow:0 0 0 1px rgba(10,60,140,.12)}
+.rdbox iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0}
+@media(max-width:600px){.rdfr{border-radius:16px;padding:6px}.rdbox{border-radius:12px;padding-top:110%}}
+</style>
 </body>
 </html>
